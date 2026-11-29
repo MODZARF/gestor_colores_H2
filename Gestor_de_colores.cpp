@@ -348,7 +348,7 @@ void DibujarBotonColor(AppState* state, const DRAWITEMSTRUCT* dis) {
 }
 
 LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-    auto* state = reinterpret_cast<AppState*>(GetWindowLongPtrW(hwnd, GWLPWL_USERDATA));
+    auto* state = reinterpret_cast<AppState*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
 
     switch (msg) {
     case WM_NCCREATE: {
