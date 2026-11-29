@@ -1,0 +1,23 @@
+name: Compilar EXE Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Compilar con g++
+        shell: cmd
+        run: g++ -O2 -s -mwindows Gestor_de_colores.cpp -o Gestor_de_colores.exe -lcomdlg32
+
+      - name: Subir artefacto EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gestor_de_colores-exe
+          path: Gestor_de_colores.exe
